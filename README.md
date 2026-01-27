@@ -28,11 +28,11 @@ bun run dev
 |--------|------|-------------|
 | GET | `/.well-known/agent.json` | A2A agent card |
 | POST | `/entrypoints/chat/stream` | Streaming chat (SSE) |
-| POST | `/entrypoints/chat/invoke` | Non-streaming chat |
+| POST | `/entrypoints/chat/invoke` | Non-streaming chat //todo |
 | GET | `/health` | Health check |
-| POST | `/tasks` | Create A2A task |
-| GET | `/tasks` | List tasks |
-| GET | `/tasks/:taskId` | Get task status |
+| POST | `/tasks` | Create A2A task //test |
+| GET | `/tasks` | List tasks //works needs impl|
+| GET | `/tasks/:taskId` | Get task status //re:tasks |
 
 ## Usage
 
@@ -55,7 +55,7 @@ curl -sN -X POST http://localhost:3000/entrypoints/chat/stream \
   jq
 ```
 
-Invoke without streaming:
+Invoke without streaming (todo):
 
 ```sh
 curl -X POST http://localhost:3000/entrypoints/chat/invoke \
