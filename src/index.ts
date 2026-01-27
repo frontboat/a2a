@@ -1,9 +1,10 @@
-import { Hono } from 'hono'
+import { createAgentApp } from '@lucid-agents/hono';
+import { buildAgent } from './agent';
 
-const app = new Hono()
+const runtime = await buildAgent();
+const { app } = await createAgentApp(runtime);
 
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
-})
-
-export default app
+export default {
+  port: Number(process.env.PORT ?? 3000),
+  fetch: app.fetch,
+};

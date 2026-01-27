@@ -1,11 +1,57 @@
-To install dependencies:
+# irvine
+
+A2A streaming chat agent powered by Anthropic Claude, built with [Lucid Agents](https://github.com/daydreamsai/lucid-agents) and Hono.
+
+## Setup
+
 ```sh
 bun install
 ```
 
-To run:
+Set your Anthropic API key:
+
+```sh
+export ANTHROPIC_API_KEY=your-key
+```
+
+## Run
+
 ```sh
 bun run dev
 ```
 
-open http://localhost:3000
+## Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/.well-known/agent.json` | A2A agent card |
+| POST | `/entrypoints/chat/stream` | Streaming chat (SSE) |
+| POST | `/entrypoints/chat/invoke` | Non-streaming chat |
+| GET | `/health` | Health check |
+| POST | `/tasks` | Create A2A task |
+| GET | `/tasks` | List tasks |
+| GET | `/tasks/:taskId` | Get task status |
+
+## Usage
+
+Stream a chat response:
+
+```sh
+curl -N -X POST http://localhost:3000/entrypoints/chat/stream \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Hello, what can you do?"}'
+```
+
+Invoke without streaming:
+
+```sh
+curl -X POST http://localhost:3000/entrypoints/chat/invoke \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Hello, what can you do?"}'
+```
+
+## Test
+
+```sh
+bun test
+```
