@@ -1,6 +1,8 @@
-# irvine
+# bare bones lucid-agents a2a example
 
 A2A streaming chat agent powered by Anthropic Claude, built with [Lucid Agents](https://github.com/daydreamsai/lucid-agents) and Hono.
+
+No payments. Just http + a2a implementation. Simple a2a chat
 
 ## Setup
 
