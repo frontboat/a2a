@@ -8,7 +8,7 @@ export async function buildAgent() {
   const client = new Anthropic();
 
   const runtime = await createAgent({
-    name: 'irvine',
+    name: 'Claude Chat',
     version: '1.0.0',
     description: 'A2A streaming chat agent powered by Claude',
   })

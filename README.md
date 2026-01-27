@@ -2,7 +2,7 @@
 
 A2A streaming chat agent powered by Anthropic Claude, built with [Lucid Agents](https://github.com/daydreamsai/lucid-agents) and Hono.
 
-No payments. Just http + a2a implementation. Simple a2a chat
+No payments. Just http + a2a implementation. Chat with Claude via a2a protocol streaming.
 
 ## Setup
 
@@ -42,6 +42,17 @@ Stream a chat response:
 curl -N -X POST http://localhost:3000/entrypoints/chat/stream \
   -H "Content-Type: application/json" \
   -d '{"message": "Hello, what can you do?"}'
+```
+
+Stream chat response with pretty print:
+
+```sh
+curl -sN -X POST http://localhost:3000/entrypoints/chat/stream \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Hello, what can you do?"}' | \
+  grep --line-buffered '^data: ' | \
+  sed -u 's/^data: //' | \
+  jq
 ```
 
 Invoke without streaming:
