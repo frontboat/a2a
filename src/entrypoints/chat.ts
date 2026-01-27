@@ -11,26 +11,27 @@ export function createChatEntrypoint(client: Anthropic) {
       ctx: { input: { message: string }; signal: AbortSignal },
       emit: (chunk: { kind: string; delta: string }) => void | Promise<void>,
     ) {
-      const messageStream = client.messages.stream({
+      const response = await client.messages.create({
         model: 'claude-sonnet-4-20250514',
         max_tokens: 4096,
         system: 'You are a helpful assistant.',
         messages: [{ role: 'user', content: ctx.input.message }],
       });
 
-      messageStream.on('text', (textDelta: string) => {
-        emit({ kind: 'delta', delta: textDelta });
-      });
+      const text = response.content
+        .filter((block): block is Anthropic.TextBlock => block.type === 'text')
+        .map((block) => block.text)
+        .join('');
 
-      const finalMessage = await messageStream.finalMessage();
+      await emit({ kind: 'delta', delta: text });
 
       return {
         output: { completed: true },
         usage: {
-          input_tokens: finalMessage.usage.input_tokens,
-          output_tokens: finalMessage.usage.output_tokens,
+          input_tokens: response.usage.input_tokens,
+          output_tokens: response.usage.output_tokens,
         },
-        model: finalMessage.model,
+        model: response.model,
       };
     },
   };
