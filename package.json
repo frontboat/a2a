@@ -4,6 +4,7 @@
     "dev": "bun run --hot src/index.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
     "@lucid-agents/a2a": "^0.5.4",
     "@lucid-agents/analytics": "^0.2.5",
     "@lucid-agents/ap2": "^0.3.7",
@@ -19,7 +20,8 @@
     "@lucid-agents/tanstack": "^0.6.12",
     "@lucid-agents/types": "^1.5.6",
     "@lucid-agents/wallet": "^0.5.6",
-    "hono": "^4.11.7"
+    "hono": "^4.11.7",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@types/bun": "latest"
