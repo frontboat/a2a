@@ -6,7 +6,7 @@ describe('buildAgent', () => {
     const runtime = await buildAgent();
 
     expect(runtime).toBeDefined();
-    expect(runtime.agent.config.meta.name).toBe('irvine');
+    expect(runtime.agent.config.meta.name).toBe('Claude Chat');
     expect(runtime.agent.config.meta.version).toBe('1.0.0');
   });
 
